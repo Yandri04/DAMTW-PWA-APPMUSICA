@@ -1,11 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#254c38" />
+    <title>Biblioteca - App Music</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../icons/icon-192x192.png"
+    />
+    <link rel="apple-touch-icon" href="../icons/icon-192x192.png" />
+
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div id="estado" style="border: 1px solid black">
+      <p id="estado-actual">ONLINE</p>
+    </div>
+
+    <section id="filtro">
+      <h2>Buscar música</h2>
+      <label for="txtFiltrar" hidden>Filtrar canciones</label>
+      <input
+        type="text"
+        id="txtFiltrar"
+        placeholder="Filtra por genero, tipo o artista"
+      />
+      <button type="button">Filtrar</button>
+    </section>
+
+    <section id="musicasEncontrada" style="border: 1px solid black">
+      <h2>Resultados</h2>
+      <div id="id" class="opcionesMusica">
+        <div id="informacion-musica">
+          <p id="nombreMusica"></p>
+          <p>Artista: <span id="nombreArtista"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <script src="../app.js"></script>
+  </body>
 </html>
