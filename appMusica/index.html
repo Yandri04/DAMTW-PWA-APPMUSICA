@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#254c38" />
+    <meta name="theme-color" content="#121214" />
     <title>Reproductor</title>
 
     <link
@@ -19,44 +19,71 @@
   </head>
   <body>
     <main id="cuerpo">
-      <div id="estado" style="border: 1px solid black">
+      <!-- Indicador discreto -->
+      <div id="estado">
         <p id="Estado actual">ONLINE</p>
       </div>
-      <section id="menuReproductor" style="border: 1px solid black">
-        <img src="/imgs/sin-musica.png" alt="imagen de la musica actual" />
+
+      <!-- Tarjeta del reproductor -->
+      <section id="menuReproductor">
+        <img src="imgs/sin-musica.png" alt="Portada" />
         <p id="nombreMusicaActual">Selecciona una canción</p>
         <audio id="musicaActual" src="cancion.mp3"></audio>
+
         <input id="barra-progreso" type="range" value="0" min="0" max="100" />
-        <br />
         <span id="tiempo">0:00</span>
-        <br />
+
         <div id="Controles">
-          <button id="btn-play">Reproducir</button>
-          <br />
-          <input
-            id="volumen"
-            type="range"
-            min="0"
-            max="1"
-            step="0.1"
-            value="1"
-          />
+          <button
+            id="btn-anterior"
+            class="btn-secundario"
+            aria-label="Anterior"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+            </svg>
+          </button>
+
+          <button id="btn-play" aria-label="Reproducir"></button>
+
+          <button
+            id="btn-siguiente"
+            class="btn-secundario"
+            aria-label="Siguiente"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
         </div>
       </section>
-      <section id="musicasDescargadas" style="border: 1px solid black">
+
+      <!-- Sección Mi Biblioteca -->
+      <section id="musicasDescargadas">
         <h3>Mi Biblioteca</h3>
         <div id="estadoBiblioteca">
           <p>
-            Aun no tienes canciones guardadas. Descarga musicas desde el
+            Aún no tienes canciones guardadas. Descarga músicas desde el
             apartado "Descargar Música"
           </p>
         </div>
       </section>
     </main>
+
+    <!-- Barra inferior limpia -->
     <footer>
-      <button>Reproductor</button>
-      <button>Descargar Música</button>
+      <div>
+        <img src="imgs/auricular.png" alt="Reproductor" />
+        <span>Reproductor</span>
+        <a href="index.html" aria-label="Ir al reproductor"></a>
+      </div>
+      <div>
+        <img src="imgs/libro.png" alt="Descargar Música" />
+        <span>Descargar Música</span>
+        <a href="views/biblioteca.html" aria-label="Ir a descargas"></a>
+      </div>
     </footer>
+
     <script src="./app.js"></script>
   </body>
 </html>

@@ -1,0 +1,287 @@
+:root {
+  --degradado-musica: linear-gradient(
+    45deg,
+    #c9a718,
+    #c44536,
+    #b8256c,
+    #5c128c
+  );
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #121214;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 80px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("imgs/background.png") center/cover no-repeat;
+  opacity: 0.25;
+  z-index: -1;
+}
+
+#cuerpo {
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+}
+
+/* Estado ONLINE */
+#estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1c1c20;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.75rem;
+}
+
+#estado::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #32d74b;
+  border-radius: 50%;
+}
+
+/* Reproductor */
+#menuReproductor {
+  background: #1c1c20;
+  border-radius: 14px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#menuReproductor > img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  padding: 24px;
+  background: var(--degradado-musica);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+#nombreMusicaActual,
+#musicasDescargadas h3,
+#filtro h2,
+#musicasEncontrada h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+#barra-progreso {
+  width: 100%;
+  accent-color: #ffffff;
+  margin-bottom: 6px;
+}
+
+#tiempo {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: #8e8e93;
+  margin-bottom: 16px;
+}
+
+/* Controles */
+#Controles {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.btn-secundario {
+  background: none;
+  border: none;
+  color: #a1a1a6;
+  cursor: pointer;
+}
+
+#btn-play {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: var(--degradado-musica);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#btn-play::before {
+  content: "";
+  margin-left: 3px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid #ffffff;
+}
+
+#btn-play.pausado::before {
+  margin-left: 0;
+  width: 12px;
+  height: 16px;
+  border: none;
+  border-left: 4px solid #ffffff;
+  border-right: 4px solid #ffffff;
+}
+
+/* Biblioteca y Búsqueda */
+#musicasDescargadas {
+  margin-top: 24px;
+}
+
+#estadoBiblioteca p,
+.artista-texto {
+  font-size: 0.85rem;
+  color: #8e8e93;
+}
+
+#filtro {
+  background: #1c1c20;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.buscador-grupo {
+  display: flex;
+  gap: 8px;
+}
+
+#txtFiltrar {
+  flex: 1;
+  background: #121214;
+  border: 1px solid #2c2c32;
+  border-radius: 8px;
+  padding: 10px;
+  color: #ffffff;
+}
+
+#filtro button {
+  background: var(--degradado-musica);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#musicasEncontrada {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcionesMusica {
+  background: #1c1c20;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+#nombreMusica {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Barra inferior */
+footer {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  background: #18181b;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  border-top: 1px solid #2c2c32;
+}
+
+footer div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #8e8e93;
+  font-size: 0.75rem;
+}
+
+footer img {
+  width: 22px;
+  height: 22px;
+}
+
+footer a {
+  position: absolute;
+  inset: 0;
+}
+
+body:not(.pagina-biblioteca) footer div:first-child,
+body.pagina-biblioteca footer div:last-child {
+  color: #ffffff;
+  font-weight: 600;
+}
+/* Barra inferior */
+footer {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  background: #18181b;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 16px;
+  border-top: 1px solid #2c2c32;
+}
+
+footer div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  color: #8e8e93;
+  font-size: 0.75rem;
+}
+
+footer img {
+  width: 22px;
+  height: 22px;
+}
+
+footer a {
+  position: absolute;
+  inset: 0;
+}
+
+body:not(.pagina-biblioteca) footer div:first-child,
+body.pagina-biblioteca footer div:last-child {
+  background: var(--degradado-musica);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+footer div:active {
+  background: var(--degradado-musica);
+  color: #ffffff;
+}

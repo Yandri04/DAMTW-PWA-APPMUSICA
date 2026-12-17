@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#254c38" />
+    <meta name="theme-color" content="#121214" />
     <title>Biblioteca - App Music</title>
 
     <link
@@ -17,31 +17,52 @@
     <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body>
-    <div id="estado" style="border: 1px solid black">
-      <p id="estado-actual">ONLINE</p>
-    </div>
-
-    <section id="filtro">
-      <h2>Buscar música</h2>
-      <label for="txtFiltrar" hidden>Filtrar canciones</label>
-      <input
-        type="text"
-        id="txtFiltrar"
-        placeholder="Filtra por genero, tipo o artista"
-      />
-      <button type="button">Filtrar</button>
-    </section>
-
-    <section id="musicasEncontrada" style="border: 1px solid black">
-      <h2>Resultados</h2>
-      <div id="id" class="opcionesMusica">
-        <div id="informacion-musica">
-          <p id="nombreMusica"></p>
-          <p>Artista: <span id="nombreArtista"></span></p>
-        </div>
+  <body class="pagina-biblioteca">
+    <main id="cuerpo">
+      <!-- Indicador ONLINE -->
+      <div id="estado">
+        <p id="estado-actual">ONLINE</p>
       </div>
-    </section>
+
+      <!-- Buscador / Filtro -->
+      <section id="filtro">
+        <h2>Buscar música</h2>
+        <div class="buscador-grupo">
+          <label for="txtFiltrar" hidden>Filtrar canciones</label>
+          <input
+            type="text"
+            id="txtFiltrar"
+            placeholder="Filtra por género, tipo o artista"
+          />
+          <button type="button" id="btnFiltrar">Filtrar</button>
+        </div>
+      </section>
+
+      <!-- Lista de resultados -->
+      <section id="musicasEncontrada">
+        <h2>Resultados</h2>
+        <div id="id" class="opcionesMusica">
+          <div id="informacion-musica">
+            <p id="nombreMusica"></p>
+            <p class="artista-texto">Artista: <span id="nombreArtista"></span></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barra inferior fija (con rutas relativas ../ desde la carpeta views) -->
+    <footer>
+      <div>
+        <img src="../imgs/auricular.png" alt="Reproductor" />
+        <span>Reproductor</span>
+        <a href="../index.html" aria-label="Ir al reproductor"></a>
+      </div>
+      <div>
+        <img src="../imgs/libro.png" alt="Descargar Música" />
+        <span>Descargar Música</span>
+        <a href="biblioteca.html" aria-label="Ir a descargas"></a>
+      </div>
+    </footer>
 
     <script src="../app.js"></script>
   </body>
